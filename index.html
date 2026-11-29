@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Romantic Tic Tac Toe - SIVASINGH Edition</title>
+  <title> SIVASINGH Edition</title>
   
   <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -337,15 +337,15 @@
 
   <div class="page" id="page-welcome">
     <div class="glass-card">
-      <h2 style="font-size: 2rem; color: #ff758c; margin-bottom: 10px;">Devu lets play 🤭🤭</h2>
-      <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 20px;">Get ready for a romantic Tic-Tac-Toe battle!</p>
+      <h2 style="font-size: 2rem; color: #ff758c; margin-bottom: 10px;">arpita lets play 🤭🤭</h2>
+      <p style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 20px;">Get ready for a Tic-Tac-Toe battle!</p>
       <button class="btn-pink" onclick="goToPage('page-lobby')">Continue ❤️</button>
     </div>
   </div>
 
   <div class="page" id="page-lobby">
     <div class="glass-card" id="lobby-input-box">
-      <h3 style="margin-bottom: 15px; color: var(--secondary);">Connect with Bestie</h3>
+      <h3 style="margin-bottom: 15px; color: var(--secondary);">Connect with aaru</h3>
       
       <div style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
         <span style="font-size: 0.85rem;">Your Code: <strong id="my-code" style="color: var(--accent);">Generating...</strong></span>
@@ -387,9 +387,9 @@
       </div>
 
       <div class="player-card" id="p2-card">
-        <div class="avatar" style="background: linear-gradient(45deg, #00f5d4, #00bbf9);"> Devu </div>
+        <div class="avatar" style="background: linear-gradient(45deg, #00f5d4, #00bbf9);"> arpita </div>
         <div>
-          <div style="font-size: 0.85rem; font-weight: 600;" id="p2-name">Bestie (O)</div>
+          <div style="font-size: 0.85rem; font-weight: 600;" id="p2-name">arpita (O)</div>
           <div style="font-size: 0.75rem; opacity: 0.6;" id="p2-status">Wait</div>
         </div>
       </div>
@@ -506,13 +506,13 @@
 
       if (checkWin(symbol)) {
         isGameActive = false;
-        alert(`${symbol === mySymbol ? 'You Won! ❤️' : 'Bestie Won! 💖'}`);
+        alert(`${symbol === mySymbol ? 'You Won! ❤️' : 'arpita Won! 💖'}`);
         return;
       }
 
       if (boardState.every(c => c !== "")) {
         isGameActive = false;
-        alert("It's a Romantic Tie! 💕");
+        alert("It's a RomanticTie! 💕");
         return;
       }
 
